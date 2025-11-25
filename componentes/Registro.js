@@ -4,6 +4,7 @@ import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc, setDoc } from 'firebase/firestore';
 import { auth, db } from '../firebase/firebaseConfig';
 import { useNavigation } from '@react-navigation/native';
+import { colors, textStyles } from '../styles/global';
 
 export default function Registro() {
   const [nombre, setNombre] = useState('');
@@ -37,22 +38,21 @@ export default function Registro() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.titulo}>Registro</Text>
+      <Text style={textStyles.title}>Registro Saiyajin</Text>
       <TextInput placeholder="Nombre" value={nombre} onChangeText={setNombre} style={styles.input} />
       <TextInput placeholder="Correo" value={correo} onChangeText={setCorreo} style={styles.input} />
       <TextInput placeholder="Contraseña" value={contrasena} onChangeText={setContrasena} secureTextEntry style={styles.input} />
       <TextInput placeholder="Fecha de nacimiento" value={fecha} onChangeText={setFecha} style={styles.input} />
       <TextInput placeholder="Teléfono" value={telefono} onChangeText={setTelefono} keyboardType="phone-pad" style={styles.input} />
-      <Button title="Registrarse" onPress={handleRegistro} />
+      <Button title="Registrarse" color={colors.primary} onPress={handleRegistro} />
       <View style={{ marginTop: 10 }}>
-        <Button title="¿Ya tienes cuenta? Inicia sesión" onPress={() => navigation.navigate('Login')} />
+        <Button title="¿Ya tienes cuenta? Inicia sesión" color={colors.accent} onPress={() => navigation.navigate('Login')} />
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', padding: 20 },
-  titulo: { fontSize: 24, marginBottom: 20, textAlign: 'center' },
-  input: { borderWidth: 1, borderColor: '#ccc', padding: 12, marginBottom: 12, borderRadius: 6 },
+  container: { flex: 1, backgroundColor: colors.background, justifyContent: 'center', padding: 20 },
+  input: { borderWidth: 2, borderColor: colors.accent, padding: 12, marginBottom: 12, borderRadius: 8, backgroundColor: '#fff' },
 });

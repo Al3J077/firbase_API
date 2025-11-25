@@ -6,12 +6,15 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from './firebase/firebaseConfig';
 
+// Expo Font
+import { useFonts } from 'expo-font';
+
 // Importa tus pantallas
 import Login from './componentes/Login';
 import Registro from './componentes/Registro';
 import Home from './componentes/Home';
 import Original from './componentes/Original';
-import Perfil from './componentes/Perfil';   
+import Perfil from './componentes/Perfil';
 import Logout from './componentes/Logout';
 
 const Tab = createBottomTabNavigator();
@@ -19,6 +22,11 @@ const Tab = createBottomTabNavigator();
 export default function App() {
   const [usuario, setUsuario] = useState(null);
   const [cargando, setCargando] = useState(true);
+
+  // 🔥 Cargar la fuente SaiyanSans
+  const [fontsLoaded] = useFonts({
+    SaiyanSans: require('./assets/fonts/Saiyan-Sans.ttf'), // asegúrate que el archivo exista en esta ruta
+  });
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -28,10 +36,11 @@ export default function App() {
     return unsubscribe;
   }, []);
 
-  if (cargando) {
+  // Si la fuente o el auth no están listos
+  if (!fontsLoaded || cargando) {
     return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <ActivityIndicator size="large" />
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#F57C00' }}>
+        <ActivityIndicator size="large" color="#FFD600" />
       </View>
     );
   }
