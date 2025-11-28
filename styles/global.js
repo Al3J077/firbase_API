@@ -1,17 +1,16 @@
-// styles/global.js
 import { StyleSheet } from 'react-native';
 
 export const colors = {
-  background: '#F57C00', // naranja estilo Goku
-  primary: '#1976D2',    // azul cinturón
-  accent: '#FFD600',     // amarillo energía
-  danger: '#D32F2F',     // rojo alerta
+  background: '#F57C00',
+  primary: '#1976D2',
+  accent: '#FFD600',
+  danger: '#D32F2F',
   text: '#fff',
 };
 
 export const textStyles = StyleSheet.create({
   title: {
-    fontFamily: 'SaiyanSans', // debe coincidir con el nombre cargado en useFonts
+    fontFamily: 'SaiyanSans',
     fontSize: 26,
     fontWeight: 'bold',
     color: colors.accent,

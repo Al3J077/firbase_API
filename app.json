@@ -1,32 +1,59 @@
 {
   "expo": {
-    "name": "firbase_API",
+    "name": "firebase_API",
     "slug": "firbase_API",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
+
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
+
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.DragonballAPI.firebase"
     },
+
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.DragonballAPI.firebase"
     },
+
     "web": {
       "favicon": "./assets/favicon.png"
     },
+
+    "updates": {
+      "enabled": false
+    },
+
     "plugins": [
-      "expo-font"
-    ]
+      "expo-font",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 34,   
+            "targetSdkVersion": 34,    
+            "minSdkVersion": 24
+          }
+        }
+      ]
+    ],
+
+    "extra": {
+      "eas": {
+        "projectId": "dd536506-4bf5-48a0-98c5-afec42f5981c"
+      }
+    }
   }
 }

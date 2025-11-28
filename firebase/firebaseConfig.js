@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { initializeAuth, getReactNativePersistence } from 'firebase/auth';
+import { initializeAuth, getReactNativePersistence, getAuth } from 'firebase/auth';
 import ReactNativeAsyncStorage from '@react-native-async-storage/async-storage';
 import { getFirestore } from 'firebase/firestore';
 
@@ -12,10 +12,14 @@ const firebaseConfig = {
   appId: "1:879701795584:web:f2e25680083c2d53ec09e5"
 };
 
+// Inicializar la app
 const app = initializeApp(firebaseConfig);
 
-export const auth = initializeAuth(app, {
+// Inicializar Auth con persistencia en React Native
+initializeAuth(app, {
   persistence: getReactNativePersistence(ReactNativeAsyncStorage),
 });
 
+// Exportar instancias
+export const auth = getAuth(app);
 export const db = getFirestore(app);
